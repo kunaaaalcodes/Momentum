@@ -1,0 +1,168 @@
+{
+  "name": "devpulse",
+  "displayName": "DevPulse",
+  "description": "Developer Intelligence for VS Code — track what you accomplish, not just how long you code.",
+  "version": "1.0.0",
+  "publisher": "devpulse",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/devpulse/devpulse"
+  },
+  "bugs": {
+    "url": "https://github.com/devpulse/devpulse/issues"
+  },
+  "homepage": "https://devpulse.dev",
+  "icon": "assets/icon.png",
+  "engines": {
+    "vscode": "^1.92.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "productivity",
+    "tracking",
+    "analytics",
+    "time-tracking",
+    "developer-tools"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "devpulse",
+          "title": "DevPulse",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "devpulse": [
+        {
+          "id": "devpulse.dashboard",
+          "name": "Dashboard",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "devpulse.openDashboard",
+        "title": "DevPulse: Open Dashboard"
+      },
+      {
+        "command": "devpulse.exportReport",
+        "title": "DevPulse: Export Report"
+      },
+      {
+        "command": "devpulse.startSession",
+        "title": "DevPulse: Start Session"
+      },
+      {
+        "command": "devpulse.stopSession",
+        "title": "DevPulse: Stop Session"
+      },
+      {
+        "command": "devpulse.resetData",
+        "title": "DevPulse: Reset Data"
+      },
+      {
+        "command": "devpulse.todayStats",
+        "title": "DevPulse: Today's Stats"
+      }
+    ],
+    "configuration": {
+      "title": "DevPulse",
+      "properties": {
+        "devpulse.idleTimeoutMinutes": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "maximum": 60,
+          "description": "Minutes of inactivity before tracking pauses."
+        },
+        "devpulse.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable DevPulse tracking."
+        },
+        "devpulse.statusBarAlignment": {
+          "type": "string",
+          "default": "left",
+          "enum": ["left", "right"],
+          "description": "Status bar alignment."
+        },
+        "devpulse.dataDir": {
+          "type": "string",
+          "default": "",
+          "description": "Custom directory for DevPulse data. Leave empty for default."
+        },
+        "devpulse.autoStartTracking": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically start tracking when VS Code opens."
+        },
+        "devpulse.notificationsEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show notifications for session events."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "dev": "tsup --watch",
+    "build": "tsup",
+    "build:webview": "cd dashboard/webview && pnpm build",
+    "build:all": "pnpm build && pnpm build:webview",
+    "watch": "tsup --watch",
+    "lint": "eslint src --ext .ts",
+    "lint:fix": "eslint src --ext .ts --fix",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "package": "vsce package",
+    "publish": "vsce publish",
+    "publish:ovsx": "ovsx publish",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+
+    "@types/node": "^22.7.0",
+    "@types/uuid": "^10.0.0",
+    "@types/vscode": "^1.92.0",
+    "@vitest/coverage-v8": "^2.1.0",
+    "eslint": "^9.11.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.2.0",
+    "husky": "^9.1.0",
+    "lint-staged": "^15.2.0",
+    "ovsx": "^0.9.0",
+    "prettier": "^3.3.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0",
+    "vsce": "^2.15.0",
+    "vitest": "^2.1.0"
+  },
+  "dependencies": {
+    "sql.js": "^1.11.0",
+    "@types/sql.js": "^1.4.0",
+    "dayjs": "^1.11.13",
+    "uuid": "^10.0.0",
+    "zod": "^3.23.0"
+  },
+  "lint-staged": {
+    "*.ts": [
+      "eslint --fix",
+      "prettier --write"
+    ]
+  }
+}
