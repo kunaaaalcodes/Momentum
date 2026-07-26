@@ -11,14 +11,14 @@ export class StatusBarManager {
     this.statusBarItem = vscode.window.createStatusBarItem({
       alignment: vscode.StatusBarAlignment.Left,
       priority: 100,
-      name: 'DevPulse',
+      name: 'Momentum',
     })
   }
 
   activate(context: vscode.ExtensionContext): void {
-    this.statusBarItem.text = 'DevPulse 0m'
-    this.statusBarItem.tooltip = 'Click to open DevPulse Dashboard'
-    this.statusBarItem.command = 'devpulse.openDashboard'
+    this.statusBarItem.text = 'Momentum 0m'
+    this.statusBarItem.tooltip = 'Click to open Momentum Dashboard'
+    this.statusBarItem.command = 'momentum.openDashboard'
     this.statusBarItem.show()
 
     this.updateInterval = setInterval(() => this.refresh(), STATUS_BAR_UPDATE_INTERVAL_MS)
@@ -41,11 +41,11 @@ export class StatusBarManager {
         timeStr = `${minutes}m`
       }
 
-      this.statusBarItem.text = `DevPulse ${timeStr}`
-      this.statusBarItem.tooltip = `DevPulse — ${timeStr} coding today\nClick to open dashboard`
+      this.statusBarItem.text = `Momentum ${timeStr}`
+      this.statusBarItem.tooltip = `Momentum — ${timeStr} coding today\nClick to open dashboard`
       logger.debug(`StatusBar updated: ${timeStr}`)
     } catch (err) {
-      this.statusBarItem.text = 'DevPulse ?m'
+      this.statusBarItem.text = 'Momentum ?m'
       logger.error('StatusBar refresh failed', err)
     }
   }

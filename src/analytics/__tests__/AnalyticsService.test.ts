@@ -48,12 +48,13 @@ describe('AnalyticsService', () => {
   })
 
   it('should return today stats with sessions', () => {
+    const now = new Date().toISOString()
     db.run("INSERT INTO projects (id, name, path) VALUES ('p1', 'test', '/test')")
     db.run(
-      "INSERT INTO sessions (id, project_id, start_time, active_seconds, is_active) VALUES ('s1', 'p1', datetime('now'), 1800, 0)",
+      `INSERT INTO sessions (id, project_id, start_time, active_seconds, is_active) VALUES ('s1', 'p1', '${now}', 1800, 0)`,
     )
     db.run(
-      "INSERT INTO sessions (id, project_id, start_time, active_seconds, is_active) VALUES ('s2', 'p1', datetime('now'), 900, 0)",
+      `INSERT INTO sessions (id, project_id, start_time, active_seconds, is_active) VALUES ('s2', 'p1', '${now}', 900, 0)`,
     )
 
     const stats = analytics.getTodayStats()
@@ -62,9 +63,10 @@ describe('AnalyticsService', () => {
   })
 
   it('should return weekly stats', () => {
+    const now = new Date().toISOString()
     db.run("INSERT INTO projects (id, name, path) VALUES ('p1', 'test', '/test')")
     db.run(
-      "INSERT INTO sessions (id, project_id, start_time, active_seconds, is_active) VALUES ('s1', 'p1', datetime('now'), 3600, 0)",
+      `INSERT INTO sessions (id, project_id, start_time, active_seconds, is_active) VALUES ('s1', 'p1', '${now}', 3600, 0)`,
     )
 
     const stats = analytics.getWeeklyStats()

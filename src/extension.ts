@@ -26,7 +26,7 @@ let exporter: Exporter
 
 export async function activate(context: vscode.ExtensionContext) {
   logger.initOutputChannel()
-  logger.info('DevPulse activating...')
+  logger.info('Momentum activating...')
 
   logger.info(`Extension path: ${context.extensionUri.fsPath}`)
   logger.info(`Global storage path: ${context.globalStorageUri.fsPath}`)
@@ -50,10 +50,11 @@ export async function activate(context: vscode.ExtensionContext) {
       analyticsService,
       gitService,
       sessionTracker,
+      activityTracker,
     )
 
     context.subscriptions.push(
-      vscode.window.registerWebviewViewProvider('devpulse.dashboard', dashboardProvider),
+      vscode.window.registerWebviewViewProvider('momentum.dashboard', dashboardProvider),
     )
 
     exporter = new Exporter(db, analyticsService, gitService)
@@ -71,19 +72,19 @@ export async function activate(context: vscode.ExtensionContext) {
       logger.info('Auto-start tracking enabled')
     }
 
-    logger.info('DevPulse activated successfully')
+    logger.info('Momentum activated successfully')
     logger.show()
   } catch (error) {
-    logger.error('Failed to activate DevPulse', error)
+    logger.error('Failed to activate Momentum', error)
     vscode.window.showErrorMessage(
-      `DevPulse failed to activate: ${(error as Error).message}`,
+      `Momentum failed to activate: ${(error as Error).message}`,
     )
     logger.show()
   }
 }
 
 export function deactivate() {
-  logger.info('DevPulse deactivating...')
+  logger.info('Momentum deactivating...')
 
   sessionTracker?.dispose()
   activityTracker?.dispose()
@@ -94,5 +95,5 @@ export function deactivate() {
   closeDatabase()
   eventBus.removeAll()
 
-  logger.info('DevPulse deactivated')
+  logger.info('Momentum deactivated')
 }

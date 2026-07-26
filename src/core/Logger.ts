@@ -10,10 +10,10 @@ enum LogLevel {
 class Logger {
   private level: LogLevel = LogLevel.INFO
   private outputChannel: vscode.OutputChannel | null = null
-  private readonly prefix: string = '[DevPulse]'
+  private readonly prefix: string = '[Momentum]'
 
   initOutputChannel(): void {
-    this.outputChannel = vscode.window.createOutputChannel('DevPulse')
+    this.outputChannel = vscode.window.createOutputChannel('Momentum')
   }
 
   private get timestamp(): string {

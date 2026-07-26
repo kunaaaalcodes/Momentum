@@ -47,7 +47,7 @@ export class Exporter {
 
   toMarkdown(data: ExportData): string {
     const lines: string[] = [
-      `# DevPulse Report`,
+      `# Momentum Report`,
       ``,
       `Generated: ${dayjs(data.generatedAt).format('YYYY-MM-DD HH:mm')}`,
       `Version: ${data.version}`,

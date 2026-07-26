@@ -22,7 +22,7 @@ class ConfigManager {
   }
 
   private loadConfig(): ConfigSchema {
-    const vsConfig = vscode.workspace.getConfiguration('devpulse')
+    const vsConfig = vscode.workspace.getConfiguration('momentum')
     const raw = {
       idleTimeoutMinutes: vsConfig.get<number>(CONFIG_KEYS.IDLE_TIMEOUT_MINUTES, DEFAULT_IDLE_TIMEOUT_MINUTES),
       enabled: vsConfig.get<boolean>(CONFIG_KEYS.ENABLED, true),
@@ -51,7 +51,7 @@ class ConfigManager {
 
   onDidChange(listener: () => void): vscode.Disposable {
     return vscode.workspace.onDidChangeConfiguration((e) => {
-      if (e.affectsConfiguration('devpulse')) {
+      if (e.affectsConfiguration('momentum')) {
         this.reload()
         listener()
       }

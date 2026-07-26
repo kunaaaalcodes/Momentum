@@ -1,18 +1,18 @@
 {
-  "name": "devpulse",
-  "displayName": "DevPulse",
-  "description": "Developer Intelligence for VS Code — track what you accomplish, not just how long you code.",
+  "name": "momentum",
+  "displayName": "Momentum",
+  "description": "Developer Productivity Companion — build focus, consistency, and daily coding momentum.",
   "version": "1.0.0",
-  "publisher": "devpulse",
+  "publisher": "momentum",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/devpulse/devpulse"
+    "url": "https://github.com/momentum/momentum"
   },
   "bugs": {
-    "url": "https://github.com/devpulse/devpulse/issues"
+    "url": "https://github.com/momentum/momentum/issues"
   },
-  "homepage": "https://devpulse.dev",
+  "homepage": "https://momentum.dev",
   "icon": "assets/icon.png",
   "engines": {
     "vscode": "^1.92.0"
@@ -27,7 +27,9 @@
     "tracking",
     "analytics",
     "time-tracking",
-    "developer-tools"
+    "developer-tools",
+    "focus",
+    "momentum"
   ],
   "activationEvents": [
     "onStartupFinished"
@@ -37,16 +39,16 @@
     "viewsContainers": {
       "activitybar": [
         {
-          "id": "devpulse",
-          "title": "DevPulse",
+          "id": "momentum",
+          "title": "Momentum",
           "icon": "media/icon.svg"
         }
       ]
     },
     "views": {
-      "devpulse": [
+      "momentum": [
         {
-          "id": "devpulse.dashboard",
+          "id": "momentum.dashboard",
           "name": "Dashboard",
           "type": "webview"
         }
@@ -54,62 +56,62 @@
     },
     "commands": [
       {
-        "command": "devpulse.openDashboard",
-        "title": "DevPulse: Open Dashboard"
+        "command": "momentum.openDashboard",
+        "title": "Momentum: Open Dashboard"
       },
       {
-        "command": "devpulse.exportReport",
-        "title": "DevPulse: Export Report"
+        "command": "momentum.exportReport",
+        "title": "Momentum: Export Report"
       },
       {
-        "command": "devpulse.startSession",
-        "title": "DevPulse: Start Session"
+        "command": "momentum.startSession",
+        "title": "Momentum: Start Session"
       },
       {
-        "command": "devpulse.stopSession",
-        "title": "DevPulse: Stop Session"
+        "command": "momentum.stopSession",
+        "title": "Momentum: Stop Session"
       },
       {
-        "command": "devpulse.resetData",
-        "title": "DevPulse: Reset Data"
+        "command": "momentum.resetData",
+        "title": "Momentum: Reset Data"
       },
       {
-        "command": "devpulse.todayStats",
-        "title": "DevPulse: Today's Stats"
+        "command": "momentum.todayStats",
+        "title": "Momentum: Today's Stats"
       }
     ],
     "configuration": {
-      "title": "DevPulse",
+      "title": "Momentum",
       "properties": {
-        "devpulse.idleTimeoutMinutes": {
+        "momentum.idleTimeoutMinutes": {
           "type": "number",
           "default": 5,
           "minimum": 1,
           "maximum": 60,
           "description": "Minutes of inactivity before tracking pauses."
         },
-        "devpulse.enabled": {
+        "momentum.enabled": {
           "type": "boolean",
           "default": true,
-          "description": "Enable or disable DevPulse tracking."
+          "description": "Enable or disable Momentum tracking."
         },
-        "devpulse.statusBarAlignment": {
+        "momentum.statusBarAlignment": {
           "type": "string",
           "default": "left",
           "enum": ["left", "right"],
           "description": "Status bar alignment."
         },
-        "devpulse.dataDir": {
+        "momentum.dataDir": {
           "type": "string",
           "default": "",
-          "description": "Custom directory for DevPulse data. Leave empty for default."
+          "description": "Custom directory for Momentum data. Leave empty for default."
         },
-        "devpulse.autoStartTracking": {
+        "momentum.autoStartTracking": {
           "type": "boolean",
           "default": true,
           "description": "Automatically start tracking when VS Code opens."
         },
-        "devpulse.notificationsEnabled": {
+        "momentum.notificationsEnabled": {
           "type": "boolean",
           "default": true,
           "description": "Show notifications for session events."
@@ -135,7 +137,6 @@
     "prepare": "husky"
   },
   "devDependencies": {
-
     "@types/node": "^22.7.0",
     "@types/uuid": "^10.0.0",
     "@types/vscode": "^1.92.0",

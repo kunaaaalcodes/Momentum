@@ -16,7 +16,7 @@ export function registerCommands(
   storagePath: string,
 ): void {
   const openDashboard = vscode.commands.registerCommand(COMMANDS.OPEN_DASHBOARD, () => {
-    vscode.commands.executeCommand('workbench.view.extension.devpulse')
+    vscode.commands.executeCommand('workbench.view.extension.momentum')
   })
 
   const exportReport = vscode.commands.registerCommand(COMMANDS.EXPORT_REPORT, async () => {
@@ -46,39 +46,39 @@ export function registerCommands(
 
     const uri = await vscode.window.showSaveDialog({
       filters: { [format]: [ext] },
-      defaultUri: vscode.Uri.file(`devpulse-report-${new Date().toISOString().slice(0, 10)}.${ext}`),
+      defaultUri: vscode.Uri.file(`momentum-report-${new Date().toISOString().slice(0, 10)}.${ext}`),
     })
 
     if (uri) {
       await vscode.workspace.fs.writeFile(uri, Buffer.from(content, 'utf-8'))
-      vscode.window.showInformationMessage(`DevPulse report exported to ${uri.fsPath}`)
+      vscode.window.showInformationMessage(`Momentum report exported to ${uri.fsPath}`)
     }
   })
 
   const startSession = vscode.commands.registerCommand(COMMANDS.START_SESSION, () => {
     try {
       sessionTracker.startSession()
-      vscode.window.showInformationMessage('DevPulse: Session started')
+      vscode.window.showInformationMessage('Momentum: Session started')
     } catch (error) {
-      vscode.window.showErrorMessage(`DevPulse: ${(error as Error).message}`)
+      vscode.window.showErrorMessage(`Momentum: ${(error as Error).message}`)
     }
   })
 
   const stopSession = vscode.commands.registerCommand(COMMANDS.STOP_SESSION, () => {
     sessionTracker.stopSession()
-    vscode.window.showInformationMessage('DevPulse: Session stopped')
+    vscode.window.showInformationMessage('Momentum: Session stopped')
   })
 
   const resetData = vscode.commands.registerCommand(COMMANDS.RESET_DATA, async () => {
     const confirm = await vscode.window.showWarningMessage(
-      'Are you sure you want to reset all DevPulse data? This cannot be undone.',
+      'Are you sure you want to reset all Momentum data? This cannot be undone.',
       { modal: true },
       'Yes, reset everything',
     )
 
     if (confirm) {
       resetDatabase(storagePath)
-      vscode.window.showInformationMessage('DevPulse: All data has been reset')
+      vscode.window.showInformationMessage('Momentum: All data has been reset')
     }
   })
 
@@ -88,7 +88,7 @@ export function registerCommands(
     const minutes = Math.floor((stats.totalActiveSeconds % 3600) / 60)
 
     const message = [
-      `## DevPulse — Today's Stats`,
+      `## Momentum — Today's Stats`,
       ``,
       `**Coding Time:** ${hours}h ${minutes}m`,
       `**Sessions:** ${stats.sessionCount}`,
