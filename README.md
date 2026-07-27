@@ -1,6 +1,6 @@
-# DevPulse
+# Momentum
 
-**Developer Intelligence for VS Code**
+**Developer Productivity Companion for VS Code**
 
 Track what you accomplish, not just how long you code.
 
@@ -17,52 +17,52 @@ Track what you accomplish, not just how long you code.
 
 ## Installation
 
-Install from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=devpulse.devpulse) or [Open VSX Registry](https://open-vsx.org/extension/devpulse/devpulse).
+Install from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=momentum.momentum) or [Open VSX Registry](https://open-vsx.org/extension/momentum/momentum).
 
 ### From VSIX
 
 ```bash
-git clone https://github.com/devpulse/devpulse.git
-cd devpulse
+git clone https://github.com/kunaaaalcodes/Momentum.git
+cd momentum
 pnpm install
 pnpm build
 pnpm build:webview
 pnpm package
-code --install-extension devpulse-1.0.0.vsix
+code --install-extension momentum-1.0.0.vsix
 ```
 
 ## Commands
 
 | Command | Description |
 |---------|-------------|
-| `DevPulse: Open Dashboard` | Open the analytics dashboard |
-| `DevPulse: Export Report` | Export data as Markdown, JSON, or CSV |
-| `DevPulse: Start Session` | Manually start a tracking session |
-| `DevPulse: Stop Session` | Manually stop the current session |
-| `DevPulse: Today's Stats` | View today's stats in a popup |
-| `DevPulse: Reset Data` | Delete all tracking data |
+| `Momentum: Open Dashboard` | Open the analytics dashboard |
+| `Momentum: Export Report` | Export data as Markdown, JSON, or CSV |
+| `Momentum: Start Session` | Manually start a tracking session |
+| `Momentum: Stop Session` | Manually stop the current session |
+| `Momentum: Today's Stats` | View today's stats in a popup |
+| `Momentum: Reset Data` | Delete all tracking data |
 
 ## Configuration
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| `devpulse.idleTimeoutMinutes` | `5` | Minutes before tracking pauses |
-| `devpulse.enabled` | `true` | Enable or disable tracking |
-| `devpulse.autoStartTracking` | `true` | Auto-start tracking on launch |
-| `devpulse.notificationsEnabled` | `true` | Show session notifications |
-| `devpulse.statusBarAlignment` | `left` | Status bar position |
+| `momentum.idleTimeoutMinutes` | `5` | Minutes before tracking pauses |
+| `momentum.enabled` | `true` | Enable or disable tracking |
+| `momentum.autoStartTracking` | `true` | Auto-start tracking on launch |
+| `momentum.notificationsEnabled` | `true` | Show session notifications |
+| `momentum.statusBarAlignment` | `left` | Status bar position |
 
 ## Architecture
 
 ```
 VS Code Events  →  Event Bus  →  Trackers  →  SQLite  →  Analytics  →  Dashboard
-                                                                    →  Status Bar
-                                                                    →  Export
+                                                                     →  Status Bar
+                                                                     →  Export
 ```
 
 Built with:
 - **TypeScript** — VS Code Extension API
-- **SQLite** — Local persistence via better-sqlite3
+- **SQLite** — Local persistence via sql.js
 - **React + Vite** — Dashboard webview
 - **Recharts** — Charts
 - **Tailwind CSS** — Styling

@@ -6,3 +6,4 @@ dist
 coverage
 dashboard/webview/dist
 dashboard/webview/node_modules
+.opencode

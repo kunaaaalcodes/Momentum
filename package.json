@@ -7,12 +7,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/momentum/momentum"
+    "url": "https://github.com/kunaaaalcodes/Momentum.git"
   },
   "bugs": {
-    "url": "https://github.com/momentum/momentum/issues"
+    "url": "https://github.com/kunaaaalcodes/Momentum/issues"
   },
-  "homepage": "https://momentum.dev",
+  "homepage": "https://github.com/kunaaaalcodes/Momentum",
   "icon": "assets/icon.png",
   "engines": {
     "vscode": "^1.92.0"
